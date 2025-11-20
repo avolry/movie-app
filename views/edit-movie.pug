@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  h1 Edit Movie
+  
+  if errors
+    each error in errors
+      .error= error.msg
+  
+  form(action=`/movies/${movie._id}/edit` method="POST")
+    label(for="name") Movie Name:
+    input(type="text" id="name" name="name" required value=movie.name)
+    
+    label(for="description") Description:
+    textarea(id="description" name="description" required)= movie.description
+    
+    label(for="year") Release Year:
+    input(type="number" id="year" name="year" required value=movie.year)
+    
+    label(for="genres") Genres (comma separated):
+    input(type="text" id="genres" name="genres" value=movie.genres.join(', '))
+    
+    label(for="rating") Rating (0-10):
+    input(type="number" id="rating" name="rating" min="0" max="10" step="0.1" value=movie.rating)
+    
+    button(type="submit") Update Movie
+    a(href=`/movies/${movie._id}` style="margin-left: 1rem;") Cancel

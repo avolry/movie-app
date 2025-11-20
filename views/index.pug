@@ -1,0 +1,34 @@
+extends layout
+
+block content
+  h1 Movie Collection
+  
+  if movies && movies.length > 0
+    each movie in movies
+      .movie-card(style="border: 1px solid #ddd; padding: 1rem; margin: 1rem 0;")
+        h3
+          a(href=`/movies/${movie._id}`)= movie.name
+        p= movie.description
+        p 
+          strong Year: 
+          | #{movie.year}
+        p 
+          strong Rating: 
+          | #{movie.rating}/10
+        p 
+          strong Genres: 
+          | #{movie.genres.join(', ')}
+        p 
+          strong Added by: 
+          | #{movie.createdBy.username}
+        
+        if user && user._id.toString() === movie.createdBy._id.toString()
+          a(href=`/movies/${movie._id}/edit`) Edit
+          form(action=`/movies/${movie._id}/delete` method="POST" style="display: inline; margin-left: 1rem;")
+            button(type="submit" onclick="return confirm('Are you sure you want to delete this movie?')") Delete
+  else
+    p No movies found. 
+      if user
+        a(href="/movies/add") Add the first movie!
+      else
+        a(href="/auth/register") Register to add movies!
